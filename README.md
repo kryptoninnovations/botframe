@@ -1,9 +1,9 @@
 <img width="800" height="100" alt="botframe - by krypton" src="https://github.com/user-attachments/assets/ed8dd94d-ba4a-48d0-a84e-b4423d55f633" />
 <hr>
 
-A lightweight Discord.js framework for private bots (bots that are only used in one server). <br>
-No need to hand-write slash command registration or event routing, so you can focus on the core design of your bot. <br>
-It just works, and it's what we use in our own bots!
+A lightweight Discord.js framework for private bots (bots that are only used in one server).  
+No need to hand-write slash command registration or event routing, so you can focus on the core design of your bot.  
+It just works, and it's what we use in our own bots here at krypton!
 
 ## Install
 ```bash
@@ -13,11 +13,12 @@ Requires `discord.js` ^14.26.4 in your project.
 
 ## Quick start
 ```js
+const path = require('path');
 const { FrameworkClient } = require('botframe');
 
 const client = new FrameworkClient({
-  commandsPath: __dirname + '/commands',
-  eventsPath: __dirname + '/events',
+  commandsPath: path.join(__dirname, 'commands'),
+  eventsPath: path.join(__dirname, 'events'),
   devUserIds: ['123456789012345678'],
   builtInCommands: {
     status: true,
@@ -49,7 +50,7 @@ module.exports = {
   description: 'Replies with pong',
   options: [], // optional, standard discord.js slash command options
   devOnly: false, // optional, restrict to devUserIds
-  permissionsRequired: [], // optional, array of role IDs allowed to use this command
+  permissionsRequired: [], // optional, array of role IDs (not Discord permissions) allowed to use this command
   deleted: false, // optional, set true to remove this command from Discord
 
   callback: async (client, interaction) => {
@@ -62,14 +63,14 @@ Everything gets registered automatically when `client.start()` runs. New command
 
 ### Command runtime
 Before a command's `callback` runs, botframe checks:
-1. It's not being used in DMs (guild only, not removable),
-2. If `devOnly` is set, the user is in `devUserIds`,
-3. If `permissionsRequired` is set, the user has at least one of those role IDs.
+1. It's not being used in DMs (guild only, not removable).
+2. If `devOnly` is set, the user is in `devUserIds`.
+3. If `permissionsRequired` (role IDs, not Discord permissions) is set, the user has at least one of those role IDs.
 
 If `callback` throws, the error gets logged and the user just sees a generic "something went wrong" reply.
 
 ### Built-in commands
-botframe comes with two commands by default; `/status`, which shows the framework version, your bot's version (pulled from your project's `package.json`), uptime, and client/WebSocket ping, and `/botframe`, which shows information regarding botframe. These commands can be disabled in your config options.
+botframe comes with two commands by default: `/status`, which shows the framework version, your bot's version (pulled from your project's `package.json`), uptime, and client/WebSocket ping, and `/botframe`, which shows info about botframe. These commands can be disabled in your config options.
 
 ## Events
 Put handler files in `eventsPath/<eventName>/<handlerFile>.js`, one folder per Discord.js event name. You can have as many handler files in a folder as you want.
@@ -83,6 +84,7 @@ module.exports = async (client, message) => {
 
 Handlers within a folder run in alphabetical file order, one after another.
 
-## Attributions
-Created by krypton Innovations <br>
-Originally based on [notunderctrl](https://github.com/notunderctrl)'s Discord.js v14 tutorial
+## Attributions and AI disclosure
+Built by krypton Innovations (more specifically, [@sys-leo](https://github.com/sys-leo), [@infinabit](https://github.com/infinabit) & [@Suitedupcat](https://github.com/Suitedupcat))  
+Originally based on [@notunderctrl](https://github.com/notunderctrl)'s Discord.js v14 tutorial bot  
+Generative AI was used for parts of the codebase, with AI-generated code reviewed and tested beforehand
